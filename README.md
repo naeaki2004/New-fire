@@ -8,6 +8,7 @@
 ```
 mind-test-site/
 ├─ index.html            메인 허브 (테스트 목록 · 안내 · FAQ)
+├─ test-2027-bgm.html  2027년 내 새해 운세 BGM은? (12문항 · 운세 8유형 · 실제 곡 8곡)
 ├─ test-kid-pokemon.html 내 아이는 어떤 포켓몬일까? (분기형 12문항 · 포켓몬 8종)
 ├─ test-money.html       소비·재테크 성향 테스트 (10문항 · 8유형)
 ├─ test-member.html      모임·직장 포지션 테스트 (10문항 · 8유형)
@@ -15,9 +16,11 @@ mind-test-site/
 ├─ privacy.html          개인정보처리방침
 ├─ 404.html              없는 페이지 안내
 ├─ css/style.css         전체 스타일 (모바일 우선, 480px 중앙 카드)
-├─ js/art.js             유형별 커스텀 SVG 일러스트 (16종 + 포켓몬 8종)
+├─ js/art.js             유형별 커스텀 SVG 일러스트 (16종 + 포켓몬 8종) · 이미지 일러스트 경로
 ├─ js/data.js            ★ 소비·모임 테스트의 문항·결과 데이터
 ├─ js/data-kid.js        ★ 아이 포켓몬 테스트의 문항(분기 흐름)·결과 데이터
+├─ js/data-bgm.js        ★ 2027 새해 운세 BGM 테스트의 문항·운세 8유형·매칭곡/가사
+├─ assets/bgm/           ★ 2027 BGM 테스트 감성 일러스트 8장 (800×800 WebP)
 ├─ js/quiz.js            테스트 진행·채점·결과 카드(PNG)·공유 엔진
 ├─ js/main.js            메인 화면 (카드 그림, 최근 결과)
 ├─ assets/favicon.svg    파비콘

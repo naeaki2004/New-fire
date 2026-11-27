@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027년 내 새해 운세 BGM은? — 새해 운세 테스트 | 마음테스트</title>
+<meta name="description" content="12개의 가벼운 질문으로 2027년 내 새해 운세를 읽고, 그 흐름에 꼭 맞는 한국 노래와 가사 한 줄을 찾아보세요. 윤하·아이유·데이식스·폴킴 등 8곡 매칭, 결과는 이미지로 저장할 수 있어요.">
+<meta name="theme-color" content="#fff4e9">
+<link rel="canonical" href="https://naeaki2004.github.io/New-fire/test-2027-bgm.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027년 내 새해 운세 BGM은? | 마음테스트">
+<meta property="og:description" content="12문항으로 찾는 2027년 운세와 인생 BGM. 나와 맞는 노래와 가사 한 줄을 확인해 보세요.">
+<meta property="og:image" content="https://naeaki2004.github.io/New-fire/assets/og-cover.png">
+<meta property="og:url" content="https://naeaki2004.github.io/New-fire/test-2027-bgm.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-theme="bgm" data-test="bgm">
+
+<header class="site-header is-plain">
+  <button class="icon-btn" id="backBtn" type="button" aria-label="뒤로">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <div class="progress" id="progressWrap" style="display:none" role="progressbar" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1" aria-label="테스트 진행도">
+    <div class="progress-top">
+      <span><strong id="progressNow">1</strong> <span id="progressTotal">/ 12</span></span>
+      <span>운세 BGM 찾는 중</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+  <span class="header-spacer"></span>
+  <a href="index.html" aria-label="마음테스트 홈"><span class="brand-mark">마</span></a>
+</header>
+
+<main class="shell">
+
+  <!-- 인트로 ------------------------------------------------------------- -->
+  <section class="screen is-active" id="screen-intro">
+    <div class="intro">
+      <div class="intro-art" id="introArt"></div>
+      <span class="intro-tag" id="introKicker"></span>
+      <h1 id="introTitle"></h1>
+      <p class="lead" id="introLead"></p>
+      <div class="intro-meta" id="introMeta"></div>
+      <ul class="intro-list" id="introBullets"></ul>
+      <button class="btn btn-primary" id="startBtn" type="button">
+        <span>테스트 시작하기</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+      </button>
+      <a class="again-link" id="otherTestLink" href="test-money.html">다른 테스트 보기</a>
+    </div>
+  </section>
+
+  <!-- 문항 --------------------------------------------------------------- -->
+  <section class="screen" id="screen-quiz">
+    <div class="quiz">
+      <div class="q-card" id="qCard">
+        <div class="q-num" id="qNum"></div>
+        <h2 class="q-title" id="qTitle"></h2>
+        <div class="q-options" id="qOptions"></div>
+        <p class="q-hint" id="qHint"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 계산 중 ------------------------------------------------------------- -->
+  <section class="screen" id="screen-calc">
+    <div class="calc">
+      <div class="calc-ring" aria-hidden="true"></div>
+      <p>2027년 나의 BGM을 찾는 중…</p>
+    </div>
+  </section>
+
+  <!-- 결과 --------------------------------------------------------------- -->
+  <section class="screen" id="screen-result">
+    <div class="result">
+      <div class="result-card bgm-hero">
+        <span class="result-label" id="resultLabel"></span>
+        <div class="result-art is-photo" id="resultArt"></div>
+        <span class="bgm-type" id="resultType"></span>
+        <p class="result-tagline" id="resultTagline"></p>
+
+        <div class="bgm-song">
+          <span class="bgm-song-cap">2027년 나의 BGM</span>
+          <b class="bgm-song-title" id="bgmSongTitle"></b>
+          <span class="bgm-song-artist" id="bgmSongArtist"></span>
+        </div>
+
+        <blockquote class="lyric-box" id="lyricBox"></blockquote>
+        <div class="chips" id="resultChips"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="dot">운</span>2027년 새해 운세</div>
+        <p class="bgm-desc" id="resultDesc"></p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span class="dot">🍀</span>2027년 운세 포인트</div>
+        <ul class="fortune-list">
+          <li><span>행운 포인트</span><b id="fortunePoint"></b></li>
+          <li><span>잘 맞는 달</span><b id="fortuneMonth"></b></li>
+          <li><span>행운 컬러</span><b id="fortuneColor"></b></li>
+          <li><span>찰떡 BGM 유형</span><b id="fortuneListen"></b></li>
+        </ul>
+      </div>
+
+      <div class="panel why-panel">
+        <div class="panel-title"><span class="dot">🎵</span>왜 이 노래가 나왔을까요?</div>
+        <p id="whyText"></p>
+        <p class="lyric-credit">가사는 각 곡의 공개 가사에서 짧게 인용했어요.</p>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary" id="saveBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg>
+          <span>결과 이미지 저장</span>
+        </button>
+        <div class="btn-row">
+          <button class="btn btn-ghost" id="shareBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="6" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>
+            <span>공유하기</span>
+          </button>
+          <button class="btn btn-ghost" id="copyBtn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="10" height="10" rx="2.5"/><path d="M6.5 15H5.8A1.8 1.8 0 014 13.2V5.8A1.8 1.8 0 015.8 4h7.4A1.8 1.8 0 0115 5.8v.7"/></svg>
+            <span>결과 복사</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="share-note">저장한 카드를 카톡으로 보내거나, 링크를 공유해 보세요.<br>2027년의 나를 위한 플레이리스트가 완성돼요.</p>
+      <a class="btn btn-soft" id="otherTestLink2" href="test-money.html" style="margin-top:14px">다른 테스트 이어하기</a>
+      <button class="again-link" id="retryBtn" type="button">같은 테스트 다시 하기</button>
+      <span class="sr-only" id="resultTestName"></span>
+    </div>
+  </section>
+
+  <p class="share-note page-disclaimer" style="margin-top:26px">이 테스트는 재미로 보는 새해 운세 놀이이며, 미래를 예측하거나 조언하는 검사가 아닙니다. 매칭된 곡과 가사의 권리는 각 아티스트와 권리자에게 있습니다.</p>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-links">
+    <a href="index.html">홈</a>
+    <a href="about.html">소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+  </div>
+  <p class="footer-note">© 2026 마음테스트. 모든 결과는 재미로 보는 것입니다.</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/art.js"></script>
+<script src="js/data.js"></script>
+<script src="js/data-bgm.js"></script>
+<script src="js/quiz.js"></script>
+</body>
+</html>

@@ -22,6 +22,7 @@
     money: { bg1: "#EFFBF3", bg2: "#FFF8E5", brand: "#23A367", deep: "#16824F", soft: "#DCF5E7" },
     member: { bg1: "#F1F2FF", bg2: "#FFF2EA", brand: "#6674E6", deep: "#4653C4", soft: "#E6E8FF" },
     kid: { bg1: "#FFF7E6", bg2: "#EAF6FF", brand: "#E5A11A", deep: "#B0740A", soft: "#FFF0CF" },
+    bgm: { bg1: "#FFF4E9", bg2: "#F2ECFF", brand: "#D2703F", deep: "#A9542B", soft: "#FBE4D6" },
   }[testId];
 
   /* 분기형(T.nodes)이면 문항 수는 T.depth, 아니면 문항 배열 길이 */
@@ -109,6 +110,7 @@
   /* ----------------------------------------------------------------- 인트로 */
   function initIntro() {
     $("introArt").innerHTML = window.Art.get(testId, T.introArt);
+    if (T.artType === "image") $("introArt").classList.add("is-photo");
     $("introKicker").textContent = T.kicker;
     $("introTitle").textContent = T.title;
     $("introLead").textContent = T.excerpt;
@@ -383,11 +385,37 @@
     $("resultType").textContent = t.name;
     $("resultTagline").textContent = t.tagline;
     $("resultDesc").textContent = t.desc;
-    $("resultChips").innerHTML = t.chips
-      .map(function (c) {
-        return '<span class="chip">' + esc(c) + "</span>";
-      })
-      .join("");
+    if ($('resultArt')) $('resultArt').classList.toggle('is-photo', !!t.song);
+    if ($("resultChips")) {
+      $("resultChips").innerHTML = t.chips
+        .map(function (c) {
+          return '<span class="chip">' + esc(c) + "</span>";
+        })
+        .join("");
+    }
+
+    /* 2027 새해 운세 BGM — 곡 정보 · 가사 · 운세 포인트 · 선정 이유 */
+    if (t.song) {
+      if (t.accent) document.body.style.setProperty("--bgm-accent", t.accent);
+      if (t.soft) document.body.style.setProperty("--bgm-soft", t.soft);
+      if ($("bgmSongTitle")) $("bgmSongTitle").textContent = t.song.title;
+      if ($("bgmSongArtist")) $("bgmSongArtist").textContent = t.song.artist;
+      if ($("lyricBox")) {
+        $("lyricBox").innerHTML = (t.song.lyric || [])
+          .map(function (line) {
+            return "<span>" + esc(line) + "</span>";
+          })
+          .join("");
+      }
+      if (t.fortune) {
+        if ($("fortunePoint")) $("fortunePoint").textContent = t.fortune.point;
+        if ($("fortuneMonth")) $("fortuneMonth").textContent = t.fortune.month;
+        if ($("fortuneColor")) $("fortuneColor").textContent = t.fortune.color;
+        if ($("fortuneListen")) $("fortuneListen").textContent = t.fortune.listen;
+      }
+      if ($("whyText")) $("whyText").textContent = t.why || "";
+      if ($("bgmTypeName")) $("bgmTypeName").textContent = t.name;
+    }
 
     /* 포켓몬 설명 / 놀이 패널 (데이터에 있을 때만 보임) */
     var panels = [
@@ -405,12 +433,14 @@
       }
     });
 
-    $("mateGrid").innerHTML =
-      mateCard(t.best, "best") + (t.worst ? mateCard(t.worst, "worst") : "");
-    $("mateGrid").classList.toggle("is-single", !t.worst);
+    if ($("mateGrid")) {
+      $("mateGrid").innerHTML =
+        mateCard(t.best, "best") + (t.worst ? mateCard(t.worst, "worst") : "");
+      $("mateGrid").classList.toggle("is-single", !t.worst);
+    }
 
-    $("tipTitle").textContent = t.tipTitle || T.tipTitle || "포인트";
-    $("tipText").textContent = t.tip;
+    if ($("tipTitle")) $("tipTitle").textContent = t.tipTitle || T.tipTitle || "포인트";
+    if ($("tipText")) $("tipText").textContent = t.tip || "";
     $("resultTestName").textContent = T.title;
 
     if ($("otherTestLink2")) {
@@ -476,8 +506,24 @@
     });
   }
 
+  /* 이미지 일러스트(2027 새해 운세 BGM)는 파일을 그대로 불러옵니다 */
+  function loadArt(typeId) {
+    if (window.Art && window.Art.isImage(testId)) {
+      return new Promise(function (resolve, reject) {
+        var img = new Image();
+        img.onload = function () {
+          resolve(img);
+        };
+        img.onerror = reject;
+        img.src = window.Art.src(testId, typeId);
+      });
+    }
+    return loadSvg(typeId);
+  }
+
   function drawCard(typeId) {
     if (T.cardType === "kid") return drawKidCard(typeId);
+    if (T.cardType === "bgm") return drawBgmCard(typeId);
     return loadSvg(typeId).then(function (img) {
       var W = 1080;
       var H = 1350;
@@ -789,6 +835,194 @@
     });
   }
 
+  /* 2027 새해 운세 BGM 카드: 일러스트 · 곡명/가수 · 가사 · 운세 요약 */
+  function drawBgmCard(typeId) {
+    return loadArt(typeId).then(function (img) {
+      var W = 1080;
+      var H = 1350;
+      var c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      var ctx = c.getContext("2d");
+      var t = T.types[typeId];
+      var accent = t.accent || THEME.brand;
+      var soft = t.soft || THEME.soft;
+
+      /* 배경 */
+      var g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, "#FFF4E9");
+      g.addColorStop(0.52, "#FFFFFF");
+      g.addColorStop(1, "#F2ECFF");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "rgba(255,255,255,.6)";
+      ctx.beginPath();
+      ctx.arc(60, 120, 130, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(1030, 1250, 160, 0, Math.PI * 2);
+      ctx.fill();
+
+      /* 카드 */
+      ctx.save();
+      ctx.shadowColor = "rgba(120,70,40,.18)";
+      ctx.shadowBlur = 44;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = "#FFFFFF";
+      rr(ctx, 48, 48, W - 96, H - 96, 56);
+      ctx.fill();
+      ctx.restore();
+
+      /* 상단 브랜드 */
+      ctx.fillStyle = accent;
+      rr(ctx, 100, 98, 44, 44, 14);
+      ctx.fill();
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = "800 25px " + FONT;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("마", 122, 121);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#2b2434";
+      ctx.font = "800 31px " + FONT;
+      ctx.fillText(SITE.name, 160, 121);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#a99c8f";
+      ctx.font = "700 23px " + FONT;
+      ctx.fillText(T.kicker, 980, 121);
+
+      /* 일러스트 (앨범 자켓) */
+      var size = 460;
+      var ix = 540 - size / 2;
+      var iy = 152;
+      ctx.save();
+      ctx.shadowColor = "rgba(120,80,50,.18)";
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = "#FFFFFF";
+      rr(ctx, ix - 9, iy - 9, size + 18, size + 18, 42);
+      ctx.fill();
+      ctx.restore();
+      ctx.save();
+      rr(ctx, ix, iy, size, size, 32);
+      ctx.clip();
+      ctx.drawImage(img, ix, iy, size, size);
+      ctx.restore();
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+
+      /* 유형 이름 */
+      ctx.fillStyle = accent;
+      var nfs = 42;
+      ctx.font = "900 " + nfs + "px " + FONT;
+      while (ctx.measureText(t.name).width > 860 && nfs > 30) {
+        nfs -= 2;
+        ctx.font = "900 " + nfs + "px " + FONT;
+      }
+      ctx.fillText(t.name, 540, 676);
+
+      /* 한 줄 운세 요약 */
+      ctx.fillStyle = "#5c5468";
+      ctx.font = "700 29px " + FONT;
+      var tagLines = wrapLines(ctx, t.tagline, 860).slice(0, 2);
+      tagLines.forEach(function (ln, i) {
+        ctx.fillText(ln, 540, 714 + i * 38);
+      });
+
+      /* 곡 정보 */
+      ctx.fillStyle = "#a99c8f";
+      ctx.font = "800 22px " + FONT;
+      ctx.fillText("2027년 나의 BGM", 540, 800);
+
+      ctx.fillStyle = "#241f2c";
+      var tfs = 56;
+      ctx.font = "900 " + tfs + "px " + FONT;
+      while (ctx.measureText(t.song.title).width > 860 && tfs > 34) {
+        tfs -= 2;
+        ctx.font = "900 " + tfs + "px " + FONT;
+      }
+      ctx.fillText(t.song.title, 540, 858);
+
+      ctx.fillStyle = "#7d7389";
+      ctx.font = "700 31px " + FONT;
+      ctx.fillText(t.song.artist, 540, 900);
+
+      /* 가사 박스 — 두 줄을 균등하게 나눠 외톨이 글자가 생기지 않게 */
+      var boxX = 110;
+      var boxW = 860;
+      var lf = 31;
+      ctx.font = "600 " + lf + "px " + FONT;
+      var lines = [];
+      (t.song.lyric || []).forEach(function (raw) {
+        var w = wrapLines(ctx, raw, 780);
+        if (w.length === 2 && w[1].length < 8) {
+          var alt = wrapLines(ctx, raw, Math.max(ctx.measureText(raw).width / 2 + 24, 220));
+          if (alt.length <= 2 && alt[alt.length - 1].length >= 8) w = alt;
+        }
+        w.forEach(function (l) {
+          lines.push(l);
+        });
+      });
+      while (lines.length > 3 && lf > 22) {
+        lf -= 2;
+        ctx.font = "600 " + lf + "px " + FONT;
+        lines = [];
+        (t.song.lyric || []).forEach(function (raw) {
+          wrapLines(ctx, raw, 790).forEach(function (l) {
+            lines.push(l);
+          });
+        });
+      }
+      lines = lines.slice(0, 3);
+      var padTop = 58;
+      var lineH = 42;
+      var boxY = 926;
+      var boxH = padTop + (lines.length - 1) * lineH + 32;
+      ctx.fillStyle = soft;
+      rr(ctx, boxX, boxY, boxW, boxH, 30);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255,255,255,.95)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = accent;
+      ctx.font = "900 38px Georgia, serif";
+      ctx.textAlign = "left";
+      ctx.fillText("\u201C", boxX + 26, boxY + 50);
+      ctx.fillStyle = "#4b4354";
+      ctx.font = "600 " + lf + "px " + FONT;
+      ctx.textAlign = "center";
+      lines.forEach(function (ln, i) {
+        ctx.fillText(ln, 540, boxY + padTop + i * lineH);
+      });
+
+      /* 운세 포인트 두 줄 */
+      var colorName = String(t.fortune.color || "").split(" #")[0];
+      var fy = Math.min(boxY + boxH + 50, 1156);
+      ctx.fillStyle = accent;
+      ctx.font = "800 23px " + FONT;
+      ctx.fillText("행운의 달 " + t.fortune.month + "     ·     행운 컬러 " + colorName, 540, fy);
+
+      ctx.fillStyle = "#8a7f89";
+      ctx.font = "700 22px " + FONT;
+      ctx.fillText("찰떡 BGM 유형 · " + t.fortune.listen, 540, fy + 38);
+
+      /* 하단 */
+      ctx.fillStyle = "#2b2434";
+      ctx.font = "800 29px " + FONT;
+      ctx.fillText("나도 해보기 · " + (SITE.url || "").replace(/^https?:\/\//, ""), 540, 1246);
+
+      ctx.fillStyle = "#a99c8f";
+      ctx.font = "600 23px " + FONT;
+      ctx.fillText("2027년 내 새해 운세 BGM은? · " + SITE.tagline, 540, 1286);
+
+      return c;
+    });
+  }
+
   function canvasToBlob(canvas) {
     return new Promise(function (resolve) {
       if (canvas.toBlob) {
@@ -844,6 +1078,10 @@
       "[" + SITE.name + "] " + T.title + "\n" +
       (T.shareLead || "나의 결과는") + " 「" + t.name + "」\n" +
       (t.dex ? t.dex + " · " : "") +
+      (t.song
+        ? "BGM · " + t.song.title + " — " + t.song.artist + "\n" +
+          "\u201C" + (t.song.lyric || [])[0] + "\u201D\n"
+        : "") +
       t.tagline + "\n" +
       shareUrl(typeId)
     );

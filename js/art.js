@@ -964,9 +964,34 @@
     "#F7E9C6"
   );
 
+  /* ------------------------------------------------------------------ */
+  /* 이미지(사진풍 일러스트) 기반 테스트 — assets/<폴더>/<유형>.<확장자> */
+  const ART_IMG = {
+    bgm: { dir: "assets/bgm/", ext: "webp" },
+  };
+
+  function imgArt(testId, typeId) {
+    const cfg = ART_IMG[testId];
+    if (!cfg) return "";
+    return (
+      '<img src="' +
+      cfg.dir +
+      typeId +
+      "." +
+      cfg.ext +
+      '" alt="" width="800" height="800" loading="lazy" decoding="async">'
+    );
+  }
+
+  function imgSrc(testId, typeId) {
+    const cfg = ART_IMG[testId];
+    return cfg ? cfg.dir + typeId + "." + cfg.ext : "";
+  }
+
   const ART_KEYS = Object.keys(ART);
 
   function getArt(testId, typeId) {
+    if (ART_IMG[testId]) return imgArt(testId, typeId);
     const key = testId + ":" + typeId;
     if (ART[key]) return ART[key];
     // 알 수 없는 조합이면 기본 캐릭터
@@ -980,5 +1005,13 @@
     );
   }
 
-  global.Art = { get: getArt, keys: ART_KEYS };
+  global.Art = {
+    get: getArt,
+    keys: ART_KEYS,
+    img: imgArt,
+    src: imgSrc,
+    isImage: function (testId) {
+      return !!ART_IMG[testId];
+    },
+  };
 })(window);

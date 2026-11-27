@@ -50,8 +50,8 @@ python3 -m http.server 8123
 
 ## 지금 배포된 곳
 
-- 사이트: **https://naeaki2004.github.io/mind-test/**
-- 저장소: **https://github.com/naeaki2004/mind-test** (public, `main` 브랜치 / 루트 폴더)
+- 사이트: **https://naeaki2004.github.io/New-fire/**
+- 저장소: **https://github.com/naeaki2004/New-fire** (public, `main` 브랜치 / 루트 폴더)
 - 주소는 `js/data.js`의 `SITE.url`, 각 HTML의 `canonical`·`og:url`·`og:image`, `sitemap.xml`,
   `robots.txt`에 이미 위 주소로 반영되어 있습니다.
 

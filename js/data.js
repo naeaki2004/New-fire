@@ -6,7 +6,7 @@ window.SITE = {
   name: "마음테스트",
   tagline: "하루 한 번, 가볍게 나를 알아보는 곳",
   desc: "10~12문항으로 알아보는 가벼운 심리·성향 테스트. 결과는 이미지로 저장하거나 친구에게 공유할 수 있어요.",
-  url: "https://naeaki2004.github.io/mind-test", // GitHub Pages 배포 주소
+  url: "https://naeaki2004.github.io/New-fire", // GitHub Pages 배포 주소
 };
 
 window.TESTS = {
